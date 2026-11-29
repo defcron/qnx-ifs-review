@@ -1,0 +1,8 @@
+   Offset     Size  Name
+        0      100  Startup-header flags1=0x1
+     ----     ----  Root-dirent
+     7000      380  proc/boot/telemetry
+     8000      510  proc/boot/libsensor.so.2
+     ----        e  proc/boot/libsensor.so -> libsensor.so.2
+     9000       12  proc/boot/probe.cfg
+Checksums: image=0x9abcdef0 startup=0x1234abcd
