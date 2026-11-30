@@ -40,10 +40,16 @@ PowerShell 5.1. Use one `--require` per required image
 path. Exit status is 0 when all required paths are present, 1 when a required
 path is missing, and 2 when a listing is unreadable or malformed.
 
-The sample uses synthetic fixtures based on QNX’s documented default listing.
-The comparison checks names, sizes and link destinations from the listing.
-Actual file contents and on-target boot behavior need separate validation.
+The codelab uses synthetic fixtures. The host tool was also checked against
+both default listing examples published by QNX. Each example compared against
+itself produces an empty diff. Comparing the utility reference example
+against the image-building guide example flags the original kernel path as
+missing when required and reports the new kernel path as added.
+
+These are format checks run on saved text. Actual file contents and on-target
+boot behavior need separate validation.
 
 [QNX SDP 8.0 dumpifs reference](https://qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/d/dumpifs.html)
+· [QNX SDP 8.0 image-building guide](https://qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.building/topic/os_images/image_build.html)
 
 Contact [Jeremy Carter](mailto:jeremy@jeremycarter.ca).
