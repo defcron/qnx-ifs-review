@@ -53,3 +53,9 @@ boot behavior need separate validation.
 · [QNX SDP 8.0 image-building guide](https://qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.building/topic/os_images/image_build.html)
 
 Contact [Jeremy Carter](mailto:jeremy@jeremycarter.ca).
+
+## Support development
+
+Support maintenance, new QNX listing fixtures, and CI compatibility checks
+through [Jeremy Carter’s GitHub Sponsors](https://github.com/sponsors/defcron)
+or [gptenv’s GitHub Sponsors](https://github.com/sponsors/gptenv).
