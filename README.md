@@ -19,6 +19,9 @@ The second command exits 1. The candidate drops the required configuration
 file, enlarges the telemetry executable by 128 bytes, and retargets the sensor
 library link.
 
+Follow the [release-gate codelab](CODELAB.md) to try both outcomes and
+apply the check to two builds.
+
 ## Check your own build
 
 On a host with a valid QNX SDP 8.0 license, generate the two listings first.
