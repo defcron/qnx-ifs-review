@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+from codecs import BOM_UTF16_BE, BOM_UTF16_LE
 from dataclasses import dataclass
 import json
 from pathlib import Path
@@ -25,7 +26,9 @@ class Entry:
 def read_listing(path: Path) -> dict[str, Entry]:
     entries: dict[str, Entry] = {}
     started = False
-    for line_number, line in enumerate(path.read_text(encoding="utf-8-sig").splitlines(), 1):
+    raw_listing = path.read_bytes()
+    encoding = "utf-16" if raw_listing.startswith((BOM_UTF16_LE, BOM_UTF16_BE)) else "utf-8-sig"
+    for line_number, line in enumerate(raw_listing.decode(encoding).splitlines(), 1):
         if not started:
             started = bool(HEADER.fullmatch(line))
             continue

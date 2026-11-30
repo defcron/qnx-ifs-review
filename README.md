@@ -31,7 +31,9 @@ python3 ifs_review.py baseline.txt candidate.txt \
   --require proc/boot/telemetry > ifs-report.json
 ```
 
-Run the comparison on any Python host. Use one `--require` per required image
+Run the comparison on a Python host. It accepts UTF-8 listings and
+BOM-marked UTF-16 listings, including files redirected by Windows
+PowerShell 5.1. Use one `--require` per required image
 path. Exit status is 0 when all required paths are present, 1 when a required
 path is missing, and 2 when a listing is unreadable or malformed.
 

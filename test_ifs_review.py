@@ -1,7 +1,9 @@
+from codecs import BOM_UTF16_LE
 import json
 from pathlib import Path
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 import unittest
 
 from ifs_review import compare, read_listing
@@ -13,6 +15,13 @@ CANDIDATE = ROOT / "fixtures" / "candidate.txt"
 
 
 class IFSReviewTest(unittest.TestCase):
+    def test_reads_windows_powershell_redirected_listing(self):
+        text = BASELINE.read_text(encoding="utf-8")
+        with TemporaryDirectory() as directory:
+            listing = Path(directory) / "windows-dumpifs.txt"
+            listing.write_bytes(BOM_UTF16_LE + text.replace("\n", "\r\n").encode("utf-16-le"))
+            self.assertEqual(read_listing(listing), read_listing(BASELINE))
+
     def test_compare_sizes_in_bytes_and_preserve_link_target(self):
         report = compare(read_listing(BASELINE), read_listing(CANDIDATE),
                          ["proc/boot/board mode.cfg"])
